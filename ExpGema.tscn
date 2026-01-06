@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://dtmhuqik6dbo0"]
+
+[ext_resource type="Script" uid="uid://b2lsg1eprmh1" path="res://ExpGema.gd" id="1_ccvp2"]
+[ext_resource type="Texture2D" uid="uid://bfx7cun473nv" path="res://imagenes/orbeExp.png" id="2_ccvp2"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_crit6"]
+
+[node name="ExpGema" type="Area2D" groups=["gemas"]]
+collision_layer = 16
+script = ExtResource("1_ccvp2")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.995, 0.995)
+texture = ExtResource("2_ccvp2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_crit6")

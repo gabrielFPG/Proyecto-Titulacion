@@ -1,0 +1,60 @@
+[gd_scene load_steps=3 format=3 uid="uid://by1o2412evijt"]
+
+[ext_resource type="Script" uid="uid://rip5qgxw3rbq" path="res://Inicio.gd" id="1_aup5q"]
+[ext_resource type="Texture2D" uid="uid://cw50extlkbfw8" path="res://imagenes/inicioWall.png" id="2_g7cfe"]
+
+[node name="Inicio" type="Control"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_aup5q")
+
+[node name="ColorRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -580.0
+offset_top = -332.0
+offset_right = 580.0
+offset_bottom = 336.0
+texture = ExtResource("2_g7cfe")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.75
+offset_top = -33.0
+offset_right = 60.75
+offset_bottom = 49.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+
+[node name="BtnJugar" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Jugar"
+
+[node name="BtnSalir" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+text = "Salir"
+
+[node name="Label" type="Label" parent="."]
+modulate = Color(0.78039217, 0.11372549, 0.08235294, 1)
+layout_mode = 0
+offset_left = -189.0
+offset_top = -192.0
+offset_right = 193.0
+offset_bottom = -122.0
+theme_override_font_sizes/font_size = 49
+text = "SURVIVOR - LIKE"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="VBoxContainer/BtnJugar" to="." method="_on_btn_jugar_pressed"]
+[connection signal="pressed" from="VBoxContainer/BtnSalir" to="." method="_on_btn_salir_pressed"]

@@ -1,0 +1,33 @@
+[gd_scene load_steps=6 format=3 uid="uid://iq4d3f40sdiu"]
+
+[ext_resource type="PackedScene" uid="uid://2c3e745lxl30" path="res://Enemigo.tscn" id="1_w2v5d"]
+[ext_resource type="Script" uid="uid://br3qg02fj3bvv" path="res://EnemigoTanque.gd" id="2_m37n4"]
+[ext_resource type="Texture2D" uid="uid://2b1u7xgy5s5i" path="res://imagenes/tanque.png" id="3_pcfbi"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pcfbi"]
+radius = 25.0
+height = 106.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3dyij"]
+radius = 27.34375
+height = 104.0
+
+[node name="EnemigoTanque" instance=ExtResource("1_w2v5d")]
+script = ExtResource("2_m37n4")
+
+[node name="Sprite2D" parent="." index="0"]
+position = Vector2(0, 1)
+scale = Vector2(2.255, 2.255)
+texture = ExtResource("3_pcfbi")
+
+[node name="CollisionShape2D" parent="." index="1"]
+position = Vector2(-13, -3)
+shape = SubResource("CapsuleShape2D_pcfbi")
+
+[node name="CollisionShape2D" parent="AreaAtaque" index="0"]
+position = Vector2(-7.34375, -2)
+shape = SubResource("CapsuleShape2D_3dyij")
+
+[node name="Label2" type="Label" parent="." index="4"]
+offset_right = 40.0
+offset_bottom = 23.0

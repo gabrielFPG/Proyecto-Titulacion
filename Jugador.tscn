@@ -1,0 +1,61 @@
+[gd_scene load_steps=7 format=3 uid="uid://vthw25lb5ed1"]
+
+[ext_resource type="Script" uid="uid://d2txbu4b188ca" path="res://jugador.gd" id="1_pfvk3"]
+[ext_resource type="Texture2D" uid="uid://da7m3rl4ek046" path="res://imagenes/monke.png" id="2_pfvk3"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ucnt4"]
+radius = 31.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pfvk3"]
+radius = 151.00331
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pfvk3"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ucnt4"]
+bg_color = Color(0, 0.627451, 0.24705882, 1)
+
+[node name="Jugador" type="CharacterBody2D" groups=["jugador"]]
+collision_mask = 19
+script = ExtResource("1_pfvk3")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("2_pfvk3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(1, -7)
+shape = SubResource("CircleShape2D_ucnt4")
+
+[node name="TemporizadorAtaque" type="Timer" parent="."]
+
+[node name="AreaIman" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 16
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaIman"]
+shape = SubResource("CircleShape2D_pfvk3")
+
+[node name="TimerInmunidad" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+
+[node name="ProgressBar" type="ProgressBar" parent="."]
+custom_minimum_size = Vector2(10, 40)
+offset_left = -25.0
+offset_top = -60.0
+offset_right = -15.0
+offset_bottom = -8.71051
+rotation = -1.5707964
+theme_override_styles/background = SubResource("StyleBoxFlat_pfvk3")
+theme_override_styles/fill = SubResource("StyleBoxFlat_ucnt4")
+step = 1.0
+value = 100.0
+fill_mode = 2
+show_percentage = false
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position_smoothing_enabled = true
+
+[connection signal="area_entered" from="AreaIman" to="." method="_on_area_iman_area_entered"]
+[connection signal="timeout" from="TimerInmunidad" to="." method="_on_timer_inmunidad_timeout"]

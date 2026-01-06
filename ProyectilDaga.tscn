@@ -1,0 +1,23 @@
+[gd_scene load_steps=4 format=3 uid="uid://bppwoe5loxk6d"]
+
+[ext_resource type="Script" uid="uid://dvcq7fggmvswd" path="res://ProyectilDaga.gd" id="1_kcy4y"]
+[ext_resource type="Texture2D" uid="uid://mdh5nrta5dpk" path="res://imagenes/daga.png" id="2_na0il"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bbih3"]
+
+[node name="ProyectilDaga" type="Area2D"]
+collision_mask = 2
+script = ExtResource("1_kcy4y")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+rotation = 0.87266463
+scale = Vector2(2, 2)
+skew = -0.23561946
+texture = ExtResource("2_na0il")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_bbih3")
+
+[node name="Timer" type="Timer" parent="."]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

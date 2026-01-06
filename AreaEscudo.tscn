@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://d11643pxqxkcg"]
+
+[ext_resource type="Script" uid="uid://d0ap14mbapw06" path="res://AreaEscudo.gd" id="1_cjp7o"]
+[ext_resource type="Texture2D" uid="uid://b56gb044j2udu" path="res://imagenes/escudo.png" id="2_fltr4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fltr4"]
+
+[node name="AreaEscudo" type="Area2D"]
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_cjp7o")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("2_fltr4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_fltr4")

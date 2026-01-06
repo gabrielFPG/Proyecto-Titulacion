@@ -1,0 +1,43 @@
+[gd_scene load_steps=2 format=3 uid="uid://d0hinw84i6312"]
+
+[ext_resource type="Script" uid="uid://jo2ynegbdwqa" path="res://MenuMejoras.gd" id="1_4xma1"]
+
+[node name="MenuMejoras" type="CanvasLayer" groups=["menu_mejoras"]]
+process_mode = 2
+script = ExtResource("1_4xma1")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -50.5
+offset_right = 20.0
+offset_bottom = 50.5
+grow_horizontal = 2
+grow_vertical = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Opcion1" type="Button" parent="PanelContainer/VBoxContainer"]
+modulate = Color(0.827451, 0.39607844, 0.7529412, 1)
+self_modulate = Color(0.972549, 0.59607846, 0.8235294, 1)
+layout_mode = 2
+text = ":)"
+
+[node name="Opcion2" type="Button" parent="PanelContainer/VBoxContainer"]
+modulate = Color(0.827451, 0.39607844, 0.7529412, 1)
+self_modulate = Color(0.972549, 0.59607846, 0.8235294, 1)
+layout_mode = 2
+text = ":D"
+
+[node name="Opcion3" type="Button" parent="PanelContainer/VBoxContainer"]
+modulate = Color(0.827451, 0.39607844, 0.7529412, 1)
+self_modulate = Color(0.972549, 0.59607846, 0.8235294, 1)
+layout_mode = 2
+text = ">:("

@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://ds4w7d3y5eupy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_22hmf"]
+
+[node name="Daga" type="Area2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = -0.7853982
+scale = Vector2(3, 3)
+shape = SubResource("RectangleShape2D_22hmf")
+
+[node name="Timer" type="Timer" parent="."]

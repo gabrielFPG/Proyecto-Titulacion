@@ -1,0 +1,46 @@
+[gd_scene load_steps=2 format=3 uid="uid://d314qxfi1r7p1"]
+
+[ext_resource type="Script" uid="uid://d2jyqmw8kjiox" path="res://BotonReiniciar.gd" id="1_vpj62"]
+
+[node name="EscenaGameOver" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -52.0
+offset_top = -11.5
+offset_right = 52.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "HAS MUERTO"
+
+[node name="Button" type="Button" parent="."]
+process_mode = 3
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -45.0
+offset_top = 21.0
+offset_right = 41.0
+offset_bottom = 52.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "REINICIAR"
+script = ExtResource("1_vpj62")
+
+[connection signal="pressed" from="Button" to="Button" method="_on_pressed"]

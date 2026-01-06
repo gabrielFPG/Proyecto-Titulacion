@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://cwarowrtmttt0"]
+
+[ext_resource type="Script" uid="uid://cn060st35jqg7" path="res://AreaLatigo.gd" id="1_ghaov"]
+[ext_resource type="Texture2D" uid="uid://6u7prpbrthlm" path="res://imagenes/latigo.png" id="2_theih"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bbih3"]
+size = Vector2(108, 46)
+
+[node name="AreaLatigo" type="Area2D"]
+collision_mask = 2
+script = ExtResource("1_ghaov")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2, 2)
+skew = -0.23561946
+texture = ExtResource("2_theih")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(4, 5)
+shape = SubResource("RectangleShape2D_bbih3")
+
+[node name="Timer" type="Timer" parent="."]
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

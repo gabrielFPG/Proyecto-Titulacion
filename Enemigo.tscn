@@ -1,0 +1,43 @@
+[gd_scene load_steps=5 format=3 uid="uid://2c3e745lxl30"]
+
+[ext_resource type="Script" uid="uid://d15mu4giblexi" path="res://Enemigo.gd" id="1_p2sjk"]
+[ext_resource type="Texture2D" uid="uid://c8uj2kw8oejq6" path="res://imagenes/bat1.png" id="2_p2sjk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qws2e"]
+radius = 20.024984
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p2sjk"]
+radius = 32.0
+
+[node name="Enemigo" type="CharacterBody2D" groups=["enemigo"]]
+collision_layer = 2
+collision_mask = 5
+motion_mode = 1
+safe_margin = 0.8
+script = ExtResource("1_p2sjk")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(2, 2)
+texture = ExtResource("2_p2sjk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(3, -11)
+shape = SubResource("CircleShape2D_qws2e")
+
+[node name="AreaAtaque" type="Area2D" parent="."]
+collision_layer = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AreaAtaque"]
+position = Vector2(-2, -17)
+shape = SubResource("CircleShape2D_p2sjk")
+
+[node name="TimerAtaque" type="Timer" parent="."]
+wait_time = 0.2
+autostart = true
+
+[node name="Label" type="Label" parent="."]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[connection signal="body_entered" from="AreaAtaque" to="." method="_on_area_ataque_body_entered"]
+[connection signal="timeout" from="TimerAtaque" to="." method="_on_timer_ataque_timeout"]
